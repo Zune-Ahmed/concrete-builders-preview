@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
+  <link rel="stylesheet" href="preview.css">
+  <title>Design preview | Schedule an Appointment | Concrete Builders</title>
+  <meta name="description" content="Request an apartment viewing, a meeting about your land, floor plans or a quote from Concrete Builders in Jolshiri.">
+  <meta name="theme-color" content="#162421">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="planning.css">
+  <script defer src="navigation.js"></script>
+  <script defer src="project-data.js"></script>
+  <script defer src="pricing.js"></script>
+  <script defer src="appointment.js"></script>
+</head>
+<body id="top" class="planning appointment">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M4 20 20 4M6 4h14v14"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m4 4 16 16M4 20 20 4"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><path d="M2 2h8v8H2zM14 2h8v8h-8zM2 14h8v8H2zM14 14h8v8h-8z"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M6.6 2.5H4.3C3.1 2.5 2 3.4 2.2 5a20 20 0 0 0 16.9 16.8c1.3.2 2.4-.7 2.4-2.1v-2.5c0-.9-.6-1.7-1.5-1.9l-3.7-.9c-.6-.2-1.2 0-1.6.5l-1.5 1.6a16.2 16.2 0 0 1-5.7-5.7l1.6-1.5c.5-.4.7-1.1.5-1.6L8.5 4a2 2 0 0 0-1.9-1.5Z"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="1.5"/><path d="m3 6 9 7 9-7"/></symbol>
+  </svg>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="preview-notice">Design preview &nbsp;·&nbsp; Sample projects &nbsp;·&nbsp; Bookings disabled</div>
+  <header class="header solid">
+    <div class="nav-wrap wrap">
+      <a class="brand" href="index.html#home" aria-label="Concrete Builders home">
+        <img src="assets/mark.svg" width="48" height="52" alt="">
+        <span>Concrete <span>Builders</span></span>
+      </a>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="index.html#home">Home</a>
+        <a href="projects.html">Our Projects</a>
+        <a href="index.html#apartments">Apartments</a>
+        <a href="index.html#landowners">Landowners</a>
+        <a href="estimator.html">Cost Estimator</a>
+        <a href="index.html#about">About Us</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <a class="contact-link" aria-current="page" href="appointment.html">Schedule a Visit <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+      <button class="menu-toggle" type="button" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="page-cover">
+      <div class="wrap">
+        <p class="eyebrow">Jolshiri, Bangladesh</p>
+        <h1>Schedule an <em>Appointment</em></h1>
+      </div>
+    </div>
+    <div class="wrap workspace">
+      <div>
+        <form name="appointments" id="request" method="POST" autocomplete="off">
+          <p hidden><label>Leave blank <input name="company-site" autocomplete="off"></label></p>
+          <label>How can we help?
+            <select name="topic" id="topic">
+              <option value="Office meeting">Meet at the Uttara office</option>
+              <option value="Apartment viewing">View a flat in Jolshiri</option>
+              <option value="Landowner consultation">Discuss building on my plot</option>
+              <option value="Floor plans and prices">Request floor plans and prices</option>
+              <option value="Construction quote">Request a construction quote</option>
+            </select>
+          </label>
+          <div id="project-context" hidden>
+            <label>Project
+              <input name="project" readonly>
+            </label>
+            <button type="button" id="remove-project">Remove project</button>
+          </div>
+          <div id="attached" hidden>
+            <strong id="amount"></strong>
+            <p id="summary"></p>
+            <input type="hidden" name="estimate">
+            <div class="form-links"><a id="edit" href="estimator.html">Edit estimate</a><button type="button" id="remove">Remove</button></div>
+          </div>
+          <p class="hint" id="guidance"></p>
+          <div class="fields">
+            <label>Full name
+              <input name="name" autocomplete="name" required maxlength="100" pattern=".*\S.*">
+            </label>
+            <label>Phone number
+              <input name="phone" type="tel" autocomplete="tel" required maxlength="28" placeholder="+880" aria-describedby="phone-error">
+              <span id="phone-error" class="error"></span>
+            </label>
+            <label class="wide">Email <small id="optional">Optional</small>
+              <input name="email" autocomplete="email" type="email" maxlength="150">
+            </label>
+            <label class="meeting">Preferred date
+              <input name="date" type="date" required aria-describedby="date-error">
+              <span id="date-error" class="error"></span>
+            </label>
+            <label class="meeting">Preferred time (Dhaka)
+              <select name="time" required><option value="">Select a time</option></select>
+            </label>
+            <p class="hint wide meeting">Saturday – Thursday, 9 am – 6 pm. Please wait for our team to confirm your appointment before travelling.</p>
+            <label class="wide">Additional details <small>Optional</small>
+              <textarea name="message" rows="3" maxlength="1200"></textarea>
+            </label>
+          </div>
+          <p class="hint">We’ll use these details to respond to your request. Please leave out identification numbers and private documents.</p>
+          <p id="preview" hidden>Use sample details for this preview. Nothing will be sent.</p>
+          <p class="error" id="failure" role="alert"></p>
+          <button class="btn" type="submit"><span id="submit-label">Review Request</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </form>
+        <div id="outcome" hidden tabindex="-1">
+          <h2></h2>
+          <p id="status"></p>
+          <p id="review"></p>
+          <button class="btn" type="button">Edit details</button>
+        </div>
+      </div>
+      <aside class="office-panel" aria-label="Contact the office">
+        <img src="assets/terrace.webp" alt="Illustrative rooftop garden concept">
+        <div>
+          <p class="eyebrow">Contact us</p>
+          <h2>Uttara office</h2>
+          <address>Plot 13, Road 403, Sector 12<br>Uttara, Dhaka, Bangladesh</address>
+          <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Plot+13+Road+403+Sector+12+Uttara+Dhaka+Bangladesh" target="_blank" rel="noopener">Get directions <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+          <a class="contact-row" href="tel:+8801769004033"><svg aria-hidden="true"><use href="#phone"/></svg>+880 1769 004 033</a>
+          <a class="contact-row" href="mailto:info@concretebuildersbd.com"><svg aria-hidden="true"><use href="#mail"/></svg>info@concretebuildersbd.com</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="index.html#home" aria-label="Concrete Builders home">
+        <img src="assets/mark.svg" width="48" height="52" alt="">
+        <span>Concrete <span>Builders</span></span>
+      </a>
+      <div class="footer-links">
+        <a href="projects.html">Our Projects</a>
+        <a href="appointment.html">Appointments</a>
+        <a href="estimator.html">Cost Estimator</a>
+        <a href="index.html#faq">FAQs</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <p>© <span id="year">2026</span> Concrete Builders</p>
+      <a class="back" href="#top">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

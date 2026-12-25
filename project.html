@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
+  <link rel="stylesheet" href="preview.css">
+  <title>Design preview | Project Details | Concrete Builders</title>
+  <meta name="description" content="Explore apartment layouts, building features and enquiry options for a Concrete Builders project in Jolshiri.">
+  <meta name="theme-color" content="#162421">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="projects.css">
+  <script defer src="navigation.js"></script>
+  <script defer src="project-data.js"></script>
+  <script defer src="project.js"></script>
+</head>
+<body id="top" class="portfolio project">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M4 20 20 4M6 4h14v14"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m4 4 16 16M4 20 20 4"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><path d="M2 2h8v8H2zM14 2h8v8h-8zM2 14h8v8H2zM14 14h8v8h-8z"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M6.6 2.5H4.3C3.1 2.5 2 3.4 2.2 5a20 20 0 0 0 16.9 16.8c1.3.2 2.4-.7 2.4-2.1v-2.5c0-.9-.6-1.7-1.5-1.9l-3.7-.9c-.6-.2-1.2 0-1.6.5l-1.5 1.6a16.2 16.2 0 0 1-5.7-5.7l1.6-1.5c.5-.4.7-1.1.5-1.6L8.5 4a2 2 0 0 0-1.9-1.5Z"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="1.5"/><path d="m3 6 9 7 9-7"/></symbol>
+  </svg>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="preview-notice">Design preview &nbsp;·&nbsp; Sample projects &nbsp;·&nbsp; Bookings disabled</div>
+  <header class="header solid">
+    <div class="nav-wrap wrap">
+      <a class="brand" href="index.html#home" aria-label="Concrete Builders home">
+        <img src="assets/mark.svg" width="48" height="52" alt="">
+        <span>Concrete <span>Builders</span></span>
+      </a>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="index.html#home">Home</a>
+        <a href="projects.html" aria-current="page">Our Projects</a>
+        <a href="index.html#apartments">Apartments</a>
+        <a href="index.html#landowners">Landowners</a>
+        <a href="estimator.html">Cost Estimator</a>
+        <a href="index.html#about">About Us</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <a class="contact-link" href="appointment.html">Schedule a Visit <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+      <button class="menu-toggle" type="button" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="content">
+
+    <div class="wrap project-detail">
+      <a class="return" href="projects.html"><svg aria-hidden="true"><use href="#arrow"/></svg> Our Projects</a>
+      <noscript>Please enable JavaScript to view project details.</noscript>
+      <div id="missing" hidden>
+        <h1>Project unavailable</h1>
+        <a href="projects.html">Browse all projects</a>
+      </div>
+      <article hidden>
+        <div class="overview">
+          <button class="cover" type="button" aria-label="Enlarge project image">
+            <img alt="">
+            <span class="circle"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10V3h7m4 0h7v7m0 4v7h-7m-4 0H3v-7"/></svg></span>
+          </button>
+          <div class="project-copy">
+            <p class="eyebrow"></p>
+            <h1></h1>
+            <p class="location"></p>
+            <p class="sample-note" hidden>Sample project. All details and images are illustrative.</p>
+            <p class="description"></p>
+            <dl class="facts">
+              <div><dt>Apartment size</dt><dd id="range"></dd></div>
+              <div><dt id="delivery-label">Expected handover</dt><dd id="delivery"></dd></div>
+            </dl>
+            <div class="actions">
+              <a href="#layouts" class="btn">Explore Layouts <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+              <a class="text-link" id="discuss">Enquire <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <section class="project-features">
+          <h2>Building <em>features</em></h2>
+          <ul></ul>
+        </section>
+        <section id="layouts">
+          <div>
+            <p class="eyebrow">Apartment layouts</p>
+            <h2>Choose a <em>size</em></h2>
+            <div class="sizes" role="group" aria-label="Apartment size"></div>
+          </div>
+          <div>
+            <dl class="floor-stats" aria-live="polite" aria-atomic="true">
+              <div><dt>Bedrooms</dt><dd id="bedrooms"></dd></div>
+              <div><dt>Bathrooms</dt><dd id="bathrooms"></dd></div>
+              <div><dt>Balconies</dt><dd id="balconies"></dd></div>
+            </dl>
+            <div class="actions">
+              <a id="plans" class="btn light">Request Floor Plan <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+              <a id="estimate-link" class="text-link">Estimate Cost <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+            </div>
+          </div>
+        </section>
+        <a id="next-project"><span>Next project</span><span id="next-name"></span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </article>
+      <dialog aria-label="Project image">
+        <button class="circle" autofocus aria-label="Close image"><svg aria-hidden="true"><use href="#close"/></svg></button>
+        <img alt="">
+      </dialog>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="index.html#home" aria-label="Concrete Builders home">
+        <img src="assets/mark.svg" width="48" height="52" alt="">
+        <span>Concrete <span>Builders</span></span>
+      </a>
+      <div class="footer-links">
+        <a href="projects.html">Our Projects</a>
+        <a href="appointment.html">Appointments</a>
+        <a href="estimator.html">Cost Estimator</a>
+        <a href="index.html#faq">FAQs</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <p>© <span id="year">2026</span> Concrete Builders</p>
+      <a class="back" href="#top">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

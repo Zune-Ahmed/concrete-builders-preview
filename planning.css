@@ -1,0 +1,107 @@
+[hidden]{display:none!important}
+.planning main{padding-top:76px}
+.planning .wrap:not(.nav-wrap,footer .wrap){max-width:1200px}
+.page-cover{position:relative;color:white;background:#1a2927 url(assets/model.webp) right 41% / 68% auto no-repeat;isolation:isolate}
+.appointment .page-cover{background-image:url(assets/living.webp);background-position:right 59%}
+.page-cover:before{content:"";inset:0;position:absolute;background:linear-gradient(90deg,#192926 0%,#192926 32%,#192926ce 49%,#18272426);z-index:-1}
+.page-cover .wrap{padding-block:clamp(43px,4.3vw,74px)}
+.page-cover .eyebrow,.estimate-panel .eyebrow,.office-panel .eyebrow{color:var(--gold);font-size:11px}
+.page-cover h1{font-size:clamp(58px,5.4vw,88px);margin:14px 0 0}
+.workspace{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(350px,1fr);align-items:start;gap:7%;padding-block:clamp(48px,5vw,88px) 90px}
+form{min-width:0}
+.modes{border:1px solid #9b9f95;padding:4px;margin:0;display:flex;min-width:0}
+.modes label{flex:1;cursor:pointer;position:relative}
+.modes input{position:absolute;opacity:0;width:1px}
+.modes span{display:grid;place-items:center;text-align:center;height:100%;min-height:48px;padding:8px;font-size:16px}
+.modes input:checked+span{background:var(--ink);color:var(--paper)}
+.modes input:focus-visible+span{outline:3px solid #cb8d3f;outline-offset:2px}
+.hint,#preview,.error{font-size:14px;line-height:1.55;color:#4b5955;margin-top:16px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:26px}
+label{display:block;font-size:14px;font-weight:600;line-height:1.45}
+input:not([type=radio]),select,textarea{display:block;min-width:0;width:100%;font:400 16px 'DM Sans',Arial,sans-serif;background:#fffefb;border:1px solid #a6aba3;color:var(--ink);padding:13px 14px;border-radius:0;margin-top:8px;min-height:52px}
+select{cursor:pointer;padding-right:4px}
+input[type=date]{appearance:none}
+textarea{line-height:1.55;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--bronze);outline-offset:1px}
+input:user-invalid,select:user-invalid{border-color:#a6391c}
+input:disabled,select:disabled{opacity:.58;cursor:default}
+small{font-size:13px;font-weight:400;color:#55615b;margin-left:7px}
+.wide{grid-column:1/-1}
+.fields p.hint{margin:0}
+form details,form details:first-of-type{margin-top:26px;border-color:#19292642}
+form summary{font-weight:600;justify-content:flex-start;gap:4px}
+form summary:after{color:var(--bronze);margin-left:auto}
+form details .fields{margin-top:8px}
+form details .hint{padding-right:0}
+.form-links{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-top:18px;font-size:14px;font-weight:500}
+.form-links a,.form-links button,#print{color:var(--bronze);text-decoration:underline;text-underline-offset:5px;padding:5px 0}
+.form-links a:hover,.form-links button:hover{color:var(--ink)}
+.estimate-panel,.office-panel{background:var(--ink);color:var(--paper);min-width:0}
+.estimate-panel,.office-panel>div{padding:clamp(28px,3.2vw,52px)}
+#total{font:500 clamp(32px,3.65vw,60px)/1.13 var(--serif);letter-spacing:-.035em;margin-top:18px;overflow-wrap:anywhere}
+dl{margin:26px 0 20px}
+dl div{display:flex;justify-content:space-between;gap:14px;border-top:1px solid #ffffff40;padding-block:13px;font-size:15px}
+dl div:last-child{border-bottom:1px solid #ffffff40}
+dt,#estimate-help{color:#d7dcd8}
+dd{margin:0;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#estimate-help,#print{font-size:14px}
+.estimate-panel .btn{margin-top:26px;width:100%}
+#print{display:block;color:var(--gold);margin:16px auto 0}
+.office-panel img{width:100%;aspect-ratio:2.45;object-position:center 55%}
+.workspace h2{font-size:clamp(43px,3.6vw,60px);margin:18px 0 16px}
+.office-panel .text-link{margin:6px 0 24px}
+.office-panel .contact-row{font-size:16px;gap:12px}
+#preview,#attached,#review{background:#ede9df;padding:16px 20px;border-left:2px solid var(--bronze);margin-top:22px}
+#attached p,#review{font-size:15px;overflow-wrap:anywhere}
+#attached .form-links{margin-top:8px}
+#review{white-space:pre-wrap}
+.error{color:#952e1b;display:block;font-weight:500}
+.error:empty{display:none}
+#project-context,#project-reference{margin-top:18px}
+#project-context input{background:#ede9df}
+#remove-project{font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:7px 0;color:var(--bronze)}
+#project-reference{color:var(--bronze);font-weight:600}
+#request>.btn,#outcome>.btn{margin-top:22px}
+#request .btn:disabled{opacity:.65;cursor:wait}
+#outcome{outline:none}
+@media(max-width:1050px){
+  .workspace{gap:5%;grid-template-columns:minmax(0,1.25fr) minmax(330px,1fr)}
+  .fields{gap:18px 14px}
+}
+@media(max-width:840px){
+  .workspace{grid-template-columns:1fr;gap:38px;max-width:620px!important}
+  .page-cover{background-size:100% auto}
+  .page-cover:before{background:linear-gradient(90deg,#152521fa,#1525219e)}
+  .office-panel>div,.estimate-panel{padding:34px}
+  #total{font-size:46px}
+}
+@media(max-width:660px){
+  .planning main{padding-top:68px}
+  .page-cover .wrap{padding-block:38px}
+  .page-cover .eyebrow{font-size:10px}
+  .page-cover h1{font-size:clamp(43px,10vw,54px)}
+  .workspace{padding-block:32px 60px}
+  .modes span{font-size:14px}
+  .fields{margin-top:20px}
+  .estimate-panel,.office-panel>div{padding:26px 21px}
+  .office-panel .contact-row{font-size:15px;gap:9px}
+  #total{font-size:40px}
+  .form-links{font-size:13px}
+  dl div{font-size:14px}
+}
+@media(max-width:515px){
+  .fields{grid-template-columns:1fr}
+  .appointment .page-cover{background-size:cover}
+  .modes span{padding-inline:4px;font-size:13px}
+}
+@media print{
+  .header,footer,.btn,.form-links,#print,.hint,summary:after{display:none!important}
+  .planning main,.page-cover .wrap,.estimate-panel{padding:0}
+  .workspace{padding-block:24px;display:block}
+  .page-cover,.page-cover:before,.estimate-panel{background:white}
+  .page-cover,.estimate-panel,.eyebrow,dt,#estimate-help{color:black!important}
+  .estimate-panel{margin-top:30px}
+  dl div{border-color:#ccc}
+  .modes label:has(input:not(:checked)){display:none}
+  .modes input:checked+span{color:black}
+}

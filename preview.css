@@ -1,0 +1,16 @@
+
+body {padding-top:26px}
+.preview-notice {position:fixed;inset:0 0 auto;z-index:6;background:#f1dfbf;color:#162623;
+  text-align:center;font:500 clamp(10px,2.9vw,12px)/26px 'DM Sans',sans-serif}
+body .header {top:26px}
+html:root {scroll-padding-top:102px}
+body .hero-body {min-height:max(714px,calc(100svh - 26px))}
+@media(max-width:1050px){body .header nav{max-height:calc(100dvh - 105px)}}
+@media(max-width:660px){
+  html:root {scroll-padding-top:94px}
+  body .hero-body {min-height:max(634px,calc(100svh - 26px))}
+}
+@media(max-height:740px) and (min-width:661px){
+  body .hero-body {min-height:max(604px,calc(100svh - 26px))}
+}
+@media print{.preview-notice{position:static}}
