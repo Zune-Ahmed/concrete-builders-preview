@@ -4,7 +4,7 @@ const get = id => document.getElementById(id);
 const outcome = get('outcome');
 const topicKeys = ['office','viewing','land','plans','quote'];
 const prompts = [
-  'Tell us what you’d like to discuss at our Uttara office.',
+  'Tell us what you’d like to discuss at our Jolshiri office.',
   'Include your preferred sector, flat size and number of bedrooms.',
   'Share your sector, plot size and any ideas for the building.',
   'Share your preferred area, number of bedrooms, floor and budget.',
@@ -12,35 +12,68 @@ const prompts = [
 ];
 const topicIndex = topicKeys.indexOf(new URLSearchParams(location.search).get('topic'));
 field.topic.selectedIndex = Math.max(topicIndex, 0);
-if (selectedProject) {
-  const layout = selectedProject.layouts.find(item => item.area === Number(projectQuery.get('area')));
-  get('project-context').hidden = false;
-  field.project.value = projectName(selectedProject) + (layout ? ' · ' + projectArea(layout.area) : '');
-  get('remove-project').addEventListener('click', () => {
-    field.project.value = '';
-    get('project-context').hidden = true;
-    const url = new URL(location.href);
-    url.searchParams.delete('area');
-    url.searchParams.delete('project');
-    history.replaceState(null, '', url);
-  });
-}
+const context = get('project-context');
+const select = field.project;
 const estimateData = new URLSearchParams(location.hash.slice(1));
 const attached = estimate(estimateData);
+const chosen = () => portfolio.find(p => p.id === select.selectedOptions[0]?.dataset.id);
+const suffix = p => p ? '?mode=buy&project=' + encodeURIComponent(p.id) : '';
+
+select.replaceChildren(new Option('No preference', ''));
+[...portfolio].sort((a, b) => projectName(a).localeCompare(projectName(b)))
+  .forEach(p => {
+    const label = projectName(p) + ' · ' + projectArea(p.layouts[0].area);
+    const option = new Option(label, label, false, p === selectedProject);
+    option.dataset.id = p.id;
+    select.add(option);
+  });
+
+function describeProject() {
+  const item = chosen();
+  const summary = get('project-summary');
+  summary.hidden = !item;
+  summary.textContent = item ? item.name + ' · ' + item.location + ' · ' + projectArea(item.layouts[0].area) : '';
+}
+describeProject();
+
+function syncProject() {
+  describeProject();
+  const url = new URL(location.href);
+  if (select.value) url.searchParams.set('project', chosen().id);
+  else url.searchParams.delete('project');
+  url.searchParams.delete('area');
+  if (location.protocol !== 'file:') history.replaceState(null, '', url);
+}
+function detachEstimate() {
+  if (get('attached').hidden) return;
+  get('attached').hidden = true;
+  field.estimate.value = '';
+  history.replaceState(null, '', location.href.split('#')[0]);
+}
+function updateProjectVisibility(index) {
+  const hidden = index === 2 || index === 4;
+  if (attached && attached.build !== hidden) detachEstimate();
+  context.hidden = hidden;
+  select.disabled = hidden;
+  if (hidden && select.value) {
+    select.value = '';
+    syncProject();
+  }
+}
+
+select.addEventListener('change', () => {
+  detachEstimate();
+  syncProject();
+  get('edit').href = 'estimator.html' + suffix(chosen()) + '#' + estimateData;
+});
+
 if (attached) {
   get('attached').hidden = false;
   get('amount').textContent = 'Your estimate · ' + money(attached.total);
   get('summary').textContent = attached.description;
   field.estimate.value = money(attached.total) + ' · ' + attached.description;
-  get('edit').href = 'estimator.html' + (selectedProject ? '?mode=buy' + projectSuffix : '') + '#' + estimateData;
-  get('remove-project').addEventListener('click', () => {
-    get('edit').href = 'estimator.html#' + estimateData;
-  });
-  get('remove').addEventListener('click', () => {
-    get('attached').hidden = true;
-    field.estimate.value = '';
-    history.replaceState(null, '', location.href.split('#')[0]);
-  });
+  get('edit').href = 'estimator.html' + suffix(chosen()) + '#' + estimateData;
+  get('remove').addEventListener('click', detachEstimate);
 }
 
 // Netlify injects this field at deploy time when form detection is enabled.
@@ -63,7 +96,7 @@ function refreshHours() {
   const isFriday = date && new Date(date + 'T00:00:00Z').getUTCDay() === 5;
   const currentMinute = Number(now.hour) * 60 + Number(now.minute);
   field.time.replaceChildren(new Option('Select a time', ''));
-  for (let minutes = 9 * 60; minutes < 18 * 60; minutes += 30) {
+  for (let minutes = 9 * 60; minutes < 17 * 60; minutes += 30) {
     if (date === today && minutes <= currentMinute) continue;
     const hour = Math.floor(minutes / 60);
     const label = (hour % 12 || 12) + (minutes % 60 ? ':30' : ':00') + (hour < 12 ? ' am' : ' pm');
@@ -82,6 +115,7 @@ function refreshHours() {
 function updateRequest() {
   const index = field.topic.selectedIndex;
   const meeting = index < 3;
+  updateProjectVisibility(index);
   get('guidance').textContent = prompts[index];
   document.querySelectorAll('.meeting').forEach(element => element.hidden = !meeting);
   field.date.disabled = !meeting;

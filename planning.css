@@ -58,8 +58,6 @@ dd{margin:0;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular
 .error{color:#952e1b;display:block;font-weight:500}
 .error:empty{display:none}
 #project-context,#project-reference{margin-top:18px}
-#project-context input{background:#ede9df}
-#remove-project{font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:7px 0;color:var(--bronze)}
 #project-reference{color:var(--bronze);font-weight:600}
 #request>.btn,#outcome>.btn{margin-top:22px}
 #request .btn:disabled{opacity:.65;cursor:wait}

@@ -43,13 +43,14 @@ function changeMode() {
   get('area-label').textContent = building ? 'Built-up area per floor (sq ft)' : 'Apartment size (sq ft)';
   get('base-label').textContent = building ? 'Construction cost' : 'Apartment price';
   get('rate-note').textContent = rates[next] == null
-    ? 'Use your own rate or one our team has given you. All amounts are in Bangladeshi taka.'
+    ? 'Enter your own rate in BDT per sq ft or use a quote from our team. Final rates and charges are agreed individually.'
     : 'Adjust the starting rate for your project. All amounts are in Bangladeshi taka.';
   get('extras-note').textContent = building
     ? 'Use the average floor area if floors differ. Add only costs outside the construction rate. Land value is excluded.'
     : 'Enter parking and other charges only if they are separate from the apartment rate.';
   get('project-reference').hidden = building || !selectedProject;
   if (selectedProject) get('project-reference').textContent = projectName(selectedProject);
+  get('ask-rate').textContent = building ? 'Request a construction quote' : 'Request plans and pricing';
   get('ask-rate').href = 'appointment.html?topic=' + (building ? 'quote' : 'plans' + projectSuffix);
   updateEstimate();
 }

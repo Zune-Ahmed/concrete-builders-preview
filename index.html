@@ -7,7 +7,7 @@
   <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
   <link rel="stylesheet" href="preview.css">
   <title>Design preview | Concrete Builders | Apartments &amp; Land Development in Jolshiri</title>
-  <meta name="description" content="Looking for a flat or planning to build on your own plot in Jolshiri, Bangladesh? Speak with Concrete Builders at our Uttara office in Dhaka.">
+  <meta name="description" content="Looking for a flat or planning to build on your own plot in Jolshiri, Bangladesh? Speak with Concrete Builders at our Jolshiri office.">
   <meta name="theme-color" content="#162421">
   <meta property="og:title" content="Concrete Builders | Jolshiri, Bangladesh">
   <meta property="og:description" content="Find an apartment in Jolshiri or talk to us about building on your own plot.">
@@ -22,17 +22,20 @@
     "telephone": "+8801769004033",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Plot 13, Road 403, Sector 12, Uttara",
-      "addressLocality": "Dhaka",
+      "streetAddress": "Plot 13, Road 403, Sector 12, Jolshiri Abashon",
+      "addressLocality": "Rupgonj",
+      "addressRegion": "Narayangonj",
       "addressCountry": "BD"
     },
-    "openingHours": "Sa-Th 09:00-18:00"
+    "openingHours": "Sa-Th 09:00-17:00"
   }
   </script>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/residence.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
   <script defer src="navigation.js"></script>
+  <script defer src="project-data.js"></script>
+  <script defer src="showcase.js"></script>
   <script defer src="site.js"></script>
 </head>
 <body>
@@ -45,7 +48,7 @@
     <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="1.5"/><path d="m3 6 9 7 9-7"/></symbol>
   </svg>
   <a class="skip" href="#apartments">Skip to apartments</a>
-  <div class="preview-notice">Design preview &nbsp;·&nbsp; Sample projects &nbsp;·&nbsp; Bookings disabled</div>
+  <div class="preview-notice">Design preview &nbsp;·&nbsp; Concept images &nbsp;·&nbsp; Bookings disabled</div>
   <header class="header">
     <div class="nav-wrap wrap">
       <a class="brand" href="#home" aria-label="Concrete Builders home">
@@ -102,6 +105,32 @@
       <a href="#faq"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M3 4h26v19H15l-8 6v-6H3zM12 11a4 4 0 1 1 6 3.4c-1.5.8-2 1.5-2 3M16 19v1"/></svg>Common Questions</a>
     </div>
 
+    <section class="wrap section showcase" hidden id="showcase" aria-labelledby="showcase-title">
+      <div class="showcase-head">
+        <div>
+          <p class="eyebrow">Jolshiri, Bangladesh</p>
+          <h2 id="showcase-title">Featured <em>projects</em></h2>
+        </div>
+        <a class="text-link" href="projects.html">View all projects <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+      </div>
+      <div class="showcase-grid" id="showcase-grid">
+        <template id="showcase-card">
+          <a class="showcase-card" href="project.html">
+            <span class="showcase-media">
+              <img loading="lazy" alt="">
+              <span class="showcase-tag">Concept image</span>
+            </span>
+            <span class="showcase-body">
+              <span class="showcase-status"></span>
+              <span class="showcase-name"></span>
+              <span class="showcase-sector"></span>
+              <span class="showcase-more">View project <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+            </span>
+          </a>
+        </template>
+      </div>
+    </section>
+
     <section class="feature wrap section" id="apartments" aria-labelledby="apartment-title">
       <figure>
         <button class="photo" data-gallery="1" aria-label="Open living room concept in gallery">
@@ -113,7 +142,7 @@
       <div class="details">
         <p class="eyebrow">For homebuyers</p>
         <h2 id="apartment-title">Apartments<br>in <em>Jolshiri</em></h2>
-        <p>How many bedrooms do you need? Is there a floor you prefer? Tell us what matters to your family and when you’d like to move in.</p>
+        <p>Explore four-bedroom apartments from 2,850 to 3,600 sq ft. Compare the location, outlook and handover date to find a home that suits your family.</p>
         <p>Our sales team can walk you through current availability, floor plans, pricing and visits.</p>
         <div class="actions">
           <a class="btn" href="appointment.html?topic=viewing">Arrange a Viewing <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
@@ -127,7 +156,7 @@
         <div class="details">
           <p class="eyebrow">For landowners</p>
           <h2 id="land-title">Build on<br><em>your land</em></h2>
-          <p>If you own a plot in Jolshiri, we can help you plan and build a residential building around your needs.</p>
+          <p>We design and build residential buildings on privately owned plots in Jolshiri. For a five-katha plot, we can walk you through the layout, construction stages and budget at our office.</p>
           <details>
             <summary>What should I bring to our first meeting?</summary>
             <p>Start with your sector, road, plot size and any plans you already have. A rough idea of your budget and timing helps us discuss the options.</p>
@@ -154,7 +183,7 @@
           <p class="eyebrow">About Concrete Builders</p>
           <h2 id="team-title">Our <em>leadership</em></h2>
         </div>
-        <p>Based in Uttara, Dhaka, Concrete Builders develops and sells apartments in Jolshiri. We also work directly with landowners to build on their plots.</p>
+        <p>Concrete Builders develops and sells apartments in Jolshiri. We also work directly with landowners to build on their plots.</p>
       </div>
       <div class="profiles">
         <figure>
@@ -184,7 +213,7 @@
         </details>
         <details>
           <summary>What does the apartment price include?</summary>
-          <p>Ask for a written breakdown of the floor area, rate per square foot, parking, utility connections and other charges. Check which items are already included before adding extras to the <a href="estimator.html">cost estimator</a>.</p>
+          <p>Prices, booking terms and additional charges are set by agreement. Ask for a written breakdown of the floor area, rate per square foot, parking, utility connections and other charges. Check which items are already included before adding extras to the <a href="estimator.html">cost estimator</a>.</p>
         </details>
         <details>
           <summary>Can I see the amenities and handover schedule?</summary>
@@ -196,7 +225,7 @@
         </details>
         <details>
           <summary>Where will we meet?</summary>
-          <p>Our <a href="#contact">Uttara office</a> is open Saturday through Thursday, 9 am to 6 pm. For a site visit in Jolshiri, our team will confirm the meeting point and time with you before you travel.</p>
+          <p>Our <a href="#contact">Jolshiri office</a> is open Saturday through Thursday, 9 am to 5 pm. For a site visit in Jolshiri, our team will confirm the meeting point and time with you before you travel.</p>
         </details>
       </div>
     </section>
@@ -211,10 +240,10 @@
           <a class="btn light" href="appointment.html">Schedule an Appointment <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
         <div class="office">
-          <h3>Uttara office</h3>
-          <address>Plot 13, Road 403, Sector 12<br>Uttara, Dhaka, Bangladesh</address>
-          <p>Saturday – Thursday, 9 am – 6 pm</p>
-          <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Plot+13+Road+403+Sector+12+Uttara+Dhaka+Bangladesh" target="_blank" rel="noopener">Open in Google Maps <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+          <h3>Jolshiri office</h3>
+          <address>Plot 13, Road 403, Sector 12<br>Jolshiri Abashon, Rupgonj<br>Narayangonj, Bangladesh</address>
+          <p>Saturday – Thursday, 9 am – 5 pm</p>
+          <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Plot+13+Road+403+Sector+12+Jolshiri+Abashon+Rupgonj+Narayangonj+Bangladesh" target="_blank" rel="noopener">Open in Google Maps <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
         </div>
       </div>
     </section>
@@ -268,7 +297,7 @@
     <p id="enquiry-copy"></p>
     <a class="contact-row" href="tel:+8801769004033"><svg aria-hidden="true"><use href="#phone"/></svg>+880 1769 004 033</a>
     <a class="contact-row email" href="mailto:info@concretebuildersbd.com"><svg aria-hidden="true"><use href="#mail"/></svg>info@concretebuildersbd.com</a>
-    <p class="hours">Saturday – Thursday, 9 am – 6 pm (Dhaka)</p>
+    <p class="hours">Saturday – Thursday, 9 am – 5 pm (Dhaka)</p>
     <a class="btn" id="meet" href="appointment.html">Schedule an Appointment <svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </dialog>
 </body>

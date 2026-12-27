@@ -1,20 +1,38 @@
 function showProject(item) {
   const find = selector => document.querySelector(selector);
-  const status = statusQuery() === item.status ? item.status : null;
-  const filtered = status ? portfolio.filter(p => p.status === status) : portfolio;
-  if (status) {
-    find('.return').href = 'projects.html?status=' + status;
-    find('.return').lastChild.textContent = ' ' + status[0].toUpperCase() + status.slice(1) + ' projects';
-  }
+  const params = new URLSearchParams(location.search);
+  const status = categories.includes(params.get('status')) ? params.get('status') : '';
+  const sector = params.get('sector') || '';
+  const query = params.get('q') || '';
+  const filterParams = new URLSearchParams();
+  if (status) filterParams.set('status', status);
+  if (sector) filterParams.set('sector', sector);
+  if (query) filterParams.set('q', query);
+  const filterQuery = filterParams.toString();
+  const extra = filterQuery ? '&' + filterQuery : '';
+
+  const filtered = portfolio.filter(p => matchesProject(p, status, sector, query));
+  const back = find('.return');
+  back.href = 'projects.html' + (filterQuery ? '?' + filterQuery : '');
+  back.lastChild.textContent = ' ' + (status
+    ? status[0].toUpperCase() + status.slice(1) + ' projects'
+    : 'Our Projects');
+
   document.title = projectName(item) + ' | Concrete Builders';
   find('article').hidden = false;
   find('.project-copy h1').textContent = item.name;
+  if (item.name.length > 28) find('.project-copy h1').classList.add('long-title');
   find('.eyebrow').textContent = item.status;
   find('.location').textContent = item.location;
-  find('.description').textContent = item.description;
-  find('.sample-note').hidden = !item.sample;
+  const description = find('.description');
+  if (item.landmark) description.textContent = item.landmark;
+  else description.hidden = true;
   find('#range').textContent = projectRange(item);
   find('#delivery').textContent = item.handover;
+  find('#start').textContent = item.start;
+  find('#flats').textContent = item.flats;
+  find('#parking').textContent = item.parking;
+  find('#direction').textContent = item.layouts.map(layout => layout.facing).join(', ');
   if (item.status === 'completed') find('#delivery-label').textContent = 'Handed over';
   find('#discuss').href = 'appointment.html?topic=office' + projectSuffix;
   find('.contact-link').href = find('#discuss').href;
@@ -36,29 +54,47 @@ function showProject(item) {
     find('.project-features ul').append(li);
   }
 
-  const sizes = item.layouts.map((layout, index) => {
-    const button = document.createElement('button');
-    button.textContent = projectArea(layout.area);
-    button.addEventListener('click', () => chooseSize(index));
-    find('.sizes').append(button);
-    return button;
-  });
-  function chooseSize(index) {
-    const layout = item.layouts[index];
-    sizes.forEach((button, i) => button.setAttribute('aria-pressed', index === i));
-    for (const key of ['bedrooms','bathrooms','balconies']) {
+  const sizes = find('.sizes');
+  for (const layout of item.layouts) {
+    const size = document.createElement('div');
+    size.className = 'size';
+    size.textContent = projectArea(layout.area) + ' · Facing ' + layout.facing;
+    sizes.append(size);
+  }
+  function chooseSize(layout) {
+    for (const key of ['bedrooms', 'bathrooms', 'balconies']) {
       find('#' + key).textContent = layout[key];
     }
     find('#plans').href = 'appointment.html?topic=plans' + projectSuffix + '&area=' + layout.area;
-    const params = new URLSearchParams({area:layout.area, bedrooms:layout.bedrooms});
-    find('#estimate-link').href = 'estimator.html?mode=buy' + projectSuffix + '#' + params;
+    const estimate = new URLSearchParams({ area: layout.area, bedrooms: layout.bedrooms });
+    if (['North', 'South', 'East', 'West'].includes(layout.facing)) estimate.set('facing', layout.facing);
+    find('#estimate-link').href = 'estimator.html?mode=buy' + projectSuffix + '#' + estimate;
   }
-  chooseSize(0);
-  const next = filtered[(filtered.indexOf(item) + 1) % filtered.length];
-  find('#next-project').hidden = next === item;
-  find('#next-name').textContent = next.name;
-  find('#next-project').href = 'project.html?project=' + encodeURIComponent(next.id) +
-    (status ? '&status=' + status : '');
+  chooseSize(item.layouts[0]);
+
+  const copyLink = find('#copy-link');
+  copyLink.hidden = false;
+  const copyStatus = find('#copy-status');
+  copyLink.addEventListener('click', async () => {
+    const link = new URL('project.html', location.href);
+    link.searchParams.set('project', item.id);
+    const url = link.href;
+    try {
+      await navigator.clipboard.writeText(url);
+      copyStatus.textContent = 'Link copied';
+    } catch (error) {
+      window.prompt('Copy this link:', url);
+      copyStatus.textContent = 'Copy the link shown';
+    }
+  });
+
+  const index = filtered.indexOf(item);
+  const next = filtered.length > 1 ? filtered[(index + 1) % filtered.length] : null;
+  find('#next-project').hidden = !next;
+  if (next) {
+    find('#next-name').textContent = next.name;
+    find('#next-project').href = 'project.html?project=' + encodeURIComponent(next.id) + extra;
+  }
 }
 
 if (selectedProject) showProject(selectedProject);

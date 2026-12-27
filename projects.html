@@ -26,7 +26,7 @@
     <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="1.5"/><path d="m3 6 9 7 9-7"/></symbol>
   </svg>
   <a class="skip" href="#content">Skip to content</a>
-  <div class="preview-notice">Design preview &nbsp;·&nbsp; Sample projects &nbsp;·&nbsp; Bookings disabled</div>
+  <div class="preview-notice">Design preview &nbsp;·&nbsp; Concept images &nbsp;·&nbsp; Bookings disabled</div>
   <header class="header solid">
     <div class="nav-wrap wrap">
       <a class="brand" href="index.html#home" aria-label="Concrete Builders home">
@@ -55,7 +55,7 @@
           <p class="eyebrow">Jolshiri, Bangladesh</p>
           <h1>Our <em>Projects</em></h1>
         </div>
-        <p class="sample-note" hidden>Sample portfolio. Names, locations, images and project details are illustrative.</p>
+        <p class="sample-note">Explore homes by sector, road or landmark. Images are design concepts. Please contact us for current availability.</p>
       </div>
       <div class="filter-bar">
         <div role="group" aria-label="Filter projects by status">
@@ -66,14 +66,20 @@
         </div>
         <span id="count" role="status"></span>
       </div>
+      <div class="search-tools" role="search" aria-label="Search projects">
+        <input id="project-search" type="search" aria-label="Project name, road, plot or landmark" placeholder="Search by name, road, plot or landmark" maxlength="100">
+        <select id="sector" aria-label="Filter by sector"><option value="">All sectors</option></select>
+        <button type="button" id="clear-filters">Clear filters</button>
+      </div>
       <div class="project-grid"></div>
-      <p id="empty" hidden>No projects in this category yet. <a href="projects.html">Show all projects</a></p>
+      <p id="empty" hidden><span>No projects match those filters.</span> <a href="projects.html">Show all projects</a></p>
       <noscript>Please enable JavaScript to browse our projects.</noscript>
       <template id="card">
         <a class="project-card">
           <div class="card-image">
             <img alt="">
             <span class="stage"></span>
+            <span class="concept-label">Concept image</span>
           </div>
           <div class="card-heading">
             <h2></h2>
