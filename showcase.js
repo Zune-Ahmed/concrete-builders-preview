@@ -8,7 +8,8 @@
     const img=node.querySelector('img');
     img.src=item.image;
     img.style.objectPosition=item.position;
-    img.alt=(item.name||'Project')+' — concept image';
+    img.alt=item.alt;
+    node.querySelector('.showcase-tag').textContent=item.imageType;
     node.href='project.html?project='+encodeURIComponent(item.id);
     node.querySelector('.showcase-name').textContent=item.name||'';
     node.querySelector('.showcase-sector').textContent='Sector ' + item.sector + ', Jolshiri';

@@ -31,10 +31,11 @@ function displaySlide(index, enlarged) {
     slides[coverIndex].classList.remove('current');
     coverIndex = next;
     slide.classList.add('current');
+    document.querySelector('#slide-caption').textContent = slide.dataset.name;
     document.querySelector('#index').textContent = pad(next + 1);
     document.querySelector('.track').style.setProperty('--offset', next * 100 + '%');
     document.querySelector('#slide-status').textContent =
-      slide.dataset.name + ' concept, ' + (next + 1) + ' of ' + slides.length;
+      slide.dataset.name + ', ' + (next + 1) + ' of ' + slides.length;
   }
 }
 

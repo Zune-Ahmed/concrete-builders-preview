@@ -26,7 +26,7 @@
     <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="1.5"/><path d="m3 6 9 7 9-7"/></symbol>
   </svg>
   <a class="skip" href="#content">Skip to content</a>
-  <div class="preview-notice">Design preview &nbsp;·&nbsp; Concept images &nbsp;·&nbsp; Bookings disabled</div>
+  <div class="preview-notice">Design preview &nbsp;·&nbsp; Online bookings disabled</div>
   <header class="header solid">
     <div class="nav-wrap wrap">
       <a class="brand" href="index.html#home" aria-label="Concrete Builders home">
@@ -61,21 +61,25 @@
       </div>
       <article hidden>
         <div class="overview">
-          <button class="cover" type="button" aria-label="Enlarge concept image">
+          <div class="media">
+          <button class="cover" type="button" aria-label="Enlarge project image">
             <img alt="">
-            <span class="concept-label">Concept image</span>
+            <span class="concept-label"></span>
             <span class="circle"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10V3h7m4 0h7v7m0 4v7h-7m-4 0H3v-7"/></svg></span>
           </button>
+          <div class="thumbnails" role="group" aria-label="Project photos and renders"></div>
+          </div>
           <div class="project-copy">
             <p class="eyebrow"></p>
             <h1></h1>
             <p class="location"></p>
+            <a class="map-link" target="_blank" rel="noopener noreferrer" hidden>View on Google Maps <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
             <p class="description"></p>
             <dl class="facts">
               <div><dt>Apartment size</dt><dd id="range"></dd></div>
               <div><dt>Facing</dt><dd id="direction"></dd></div>
-              <div><dt>Apartments</dt><dd id="flats"></dd></div>
-              <div><dt>Parking spaces</dt><dd id="parking"></dd></div>
+              <div><dt>Plot size</dt><dd id="plot-size"></dd></div>
+              <div><dt>Building</dt><dd id="structure"></dd></div>
               <div><dt>Construction start</dt><dd id="start"></dd></div>
               <div><dt id="delivery-label">Expected handover</dt><dd id="delivery"></dd></div>
             </dl>
@@ -106,13 +110,18 @@
               <a id="estimate-link" class="text-link">Estimate Cost <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
             </div>
           </div>
+          <div class="plan-grid" hidden></div>
+          <p class="layout-note">Room counts and dimensions can vary by floor. Ask for the latest plan for your preferred apartment.</p>
         </section>
         <a id="next-project"><span>Next project</span><span id="next-name"></span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </article>
-      <dialog aria-label="Concept image">
-        <button class="circle" autofocus aria-label="Close image"><svg aria-hidden="true"><use href="#close"/></svg></button>
-        <img alt="">
-        <span class="concept-label">Concept image</span>
+      <dialog class="gallery-dialog" aria-label="Project gallery">
+        <div class="viewport"><img alt=""></div>
+        <button class="circle close" autofocus aria-label="Close viewer"><svg aria-hidden="true"><use href="#close"/></svg></button>
+        <button class="circle prev" aria-label="Previous image"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button class="circle next" aria-label="Next image"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button class="zoom-plan" hidden>Zoom in</button>
+        <span class="concept-label" aria-live="polite"></span>
       </dialog>
     </div>
   </main>

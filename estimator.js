@@ -11,6 +11,8 @@ const values = {
 let currentMode;
 
 function updateEstimate() {
+  const building = currentMode === 'build';
+  get('ask-rate').href = 'appointment.html?topic=' + (building ? 'quote' : 'plans' + projectSuffix + (selectedProject ? '&area=' + encodeURIComponent(fields.area.value) : ''));
   const data = new FormData(calculator);
   const result = estimate(data);
   const floors = Number(data.get('floors') ?? 1);
@@ -51,7 +53,6 @@ function changeMode() {
   get('project-reference').hidden = building || !selectedProject;
   if (selectedProject) get('project-reference').textContent = projectName(selectedProject);
   get('ask-rate').textContent = building ? 'Request a construction quote' : 'Request plans and pricing';
-  get('ask-rate').href = 'appointment.html?topic=' + (building ? 'quote' : 'plans' + projectSuffix);
   updateEstimate();
 }
 

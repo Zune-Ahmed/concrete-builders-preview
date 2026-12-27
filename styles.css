@@ -340,3 +340,17 @@ dialog::backdrop{background:#09120fca}
   .showcase-body{padding-top:16px}
   .showcase-more{margin-top:12px}
 }
+
+/* Featured work */
+#slide-caption{font-size:14px;letter-spacing:.035em;text-shadow:0 1px 4px #0007}
+.slides img:first-child{object-position:center 34%}
+.slides img:last-child{object-position:center 31%}
+@media(min-aspect-ratio:5/4){
+  .slides img:first-child,.slides img:last-child{left:auto;width:75%;mask-image:linear-gradient(to right,transparent,black 26%);object-position:center 32%}
+  .slides{background:#142e3b}
+}
+@media(max-width:660px){
+  #slide-caption{font-size:12px;order:-1;width:100%;margin-bottom:4px}
+  .hero-base{flex-wrap:wrap}
+  .slides:after{background:linear-gradient(180deg,#08152099,rgba(8,20,20,.22) 25%,#0a1d2088 76%,#071818d9),linear-gradient(90deg,#08191bc9,transparent)}
+}

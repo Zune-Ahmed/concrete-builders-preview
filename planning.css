@@ -1,8 +1,8 @@
 [hidden]{display:none!important}
 .planning main{padding-top:76px}
 .planning .wrap:not(.nav-wrap,footer .wrap){max-width:1200px}
-.page-cover{position:relative;color:white;background:#1a2927 url(assets/model.webp) right 41% / 68% auto no-repeat;isolation:isolate}
-.appointment .page-cover{background-image:url(assets/living.webp);background-position:right 59%}
+.page-cover{position:relative;color:white;background:#1a2927 url(assets/portfolio/masqan-muaqat/3.webp) right 41% / 68% auto no-repeat;isolation:isolate}
+.appointment .page-cover{background-image:url(assets/portfolio/masqan-muaqat/2.webp);background-position:right 59%}
 .page-cover:before{content:"";inset:0;position:absolute;background:linear-gradient(90deg,#192926 0%,#192926 32%,#192926ce 49%,#18272426);z-index:-1}
 .page-cover .wrap{padding-block:clamp(43px,4.3vw,74px)}
 .page-cover .eyebrow,.estimate-panel .eyebrow,.office-panel .eyebrow{color:var(--gold);font-size:11px}

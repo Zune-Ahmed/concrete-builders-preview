@@ -21,7 +21,9 @@ const cards = portfolio.map((item, index) => {
   const image = card.querySelector('img');
   if (index > 2) image.loading = 'lazy';
   image.src = item.image;
-  image.alt = item.alt || '';
+  image.alt = item.alt;
+  card.querySelector('.concept-label').textContent = item.imageType;
+  if (!item.gallery.length) card.classList.add('plan-only');
   image.style.objectPosition = item.position || 'center';
   card.querySelector('.stage').textContent = item.status;
   card.querySelector('h2').textContent = item.name;

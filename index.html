@@ -31,7 +31,7 @@
   }
   </script>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/residence.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/portfolio/andromeda/1.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
   <script defer src="navigation.js"></script>
   <script defer src="project-data.js"></script>
@@ -48,7 +48,7 @@
     <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="1.5"/><path d="m3 6 9 7 9-7"/></symbol>
   </svg>
   <a class="skip" href="#apartments">Skip to apartments</a>
-  <div class="preview-notice">Design preview &nbsp;·&nbsp; Concept images &nbsp;·&nbsp; Bookings disabled</div>
+  <div class="preview-notice">Design preview &nbsp;·&nbsp; Online bookings disabled</div>
   <header class="header">
     <div class="nav-wrap wrap">
       <a class="brand" href="#home" aria-label="Concrete Builders home">
@@ -72,9 +72,9 @@
   <main>
     <section class="hero" id="home" aria-labelledby="title">
       <div class="slides" aria-hidden="true">
-        <img class="current" fetchpriority="high" src="assets/residence.webp" alt="Apartment exterior at dusk" data-name="Exterior">
-        <img fetchpriority="low" src="assets/living.webp" alt="A light-filled living room opening onto a balcony" data-name="Living room">
-        <img fetchpriority="low" src="assets/terrace.webp" alt="Rooftop garden with seating under a timber pergola" data-name="Rooftop garden">
+        <img class="current" fetchpriority="high" src="assets/portfolio/andromeda/1.webp" alt="Andromeda exterior in daylight" data-name="Andromeda · Render">
+        <img fetchpriority="low" src="assets/portfolio/masqan-muaqat/2.webp" alt="Living room at Masqan Muaqta" data-name="Masqan Muaqta · Photo">
+        <img fetchpriority="low" src="assets/portfolio/lake-view/1.webp" alt="Lake View exterior at sunset" data-name="Lake View · Render">
       </div>
       <div class="wrap hero-body">
         <div class="hero-copy">
@@ -87,13 +87,14 @@
           </div>
         </div>
         <div class="hero-base">
-          <div class="controls" role="group" aria-label="Concept images">
+          <div class="controls" role="group" aria-label="Project images">
             <button class="circle prev" aria-label="Previous image"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
             <button class="circle next" aria-label="Next image"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
             <div class="counter" aria-hidden="true"><span id="index">01</span><span class="track"></span>03</div>
-            <span class="sr-only" id="slide-status" aria-live="polite">Exterior concept, 1 of 3</span>
+            <span class="sr-only" id="slide-status" aria-live="polite">Andromeda render, 1 of 3</span>
           </div>
-          <button class="gallery-trigger" data-gallery="current"><svg aria-hidden="true"><use href="#grid"/></svg>Concept Gallery</button>
+          <span id="slide-caption">Andromeda · Render</span>
+          <button class="gallery-trigger" data-gallery="current"><svg aria-hidden="true"><use href="#grid"/></svg>Project Gallery</button>
         </div>
       </div>
     </section>
@@ -118,7 +119,7 @@
           <a class="showcase-card" href="project.html">
             <span class="showcase-media">
               <img loading="lazy" alt="">
-              <span class="showcase-tag">Concept image</span>
+              <span class="showcase-tag"></span>
             </span>
             <span class="showcase-body">
               <span class="showcase-status"></span>
@@ -133,16 +134,16 @@
 
     <section class="feature wrap section" id="apartments" aria-labelledby="apartment-title">
       <figure>
-        <button class="photo" data-gallery="1" aria-label="Open living room concept in gallery">
-          <img src="assets/living.webp" loading="lazy" alt="Living room with a sunlit balcony">
+        <button class="photo" data-gallery="1" aria-label="Open Masqan Muaqta living room in gallery">
+          <img src="assets/portfolio/masqan-muaqat/2.webp" loading="lazy" alt="Living room at Masqan Muaqta">
           <span class="circle"><svg aria-hidden="true"><use href="#diagonal"/></svg></span>
         </button>
-        <figcaption>Interior concept</figcaption>
+        <figcaption>Masqan Muaqta · Interior photograph</figcaption>
       </figure>
       <div class="details">
         <p class="eyebrow">For homebuyers</p>
         <h2 id="apartment-title">Apartments<br>in <em>Jolshiri</em></h2>
-        <p>Explore four-bedroom apartments from 2,850 to 3,600 sq ft. Compare the location, outlook and handover date to find a home that suits your family.</p>
+        <p>Explore 1,425 and 2,850 sq ft apartments in Jolshiri. Compare floor plans, views and handover dates to find a home that suits your family.</p>
         <p>Our sales team can walk you through current availability, floor plans, pricing and visits.</p>
         <div class="actions">
           <a class="btn" href="appointment.html?topic=viewing">Arrange a Viewing <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
@@ -171,8 +172,8 @@
           </div>
         </div>
         <figure>
-          <img loading="lazy" src="assets/model.webp" alt="Concept model of a residential building on top of architectural plans">
-          <figcaption>Architectural concept</figcaption>
+          <img loading="lazy" src="assets/portfolio/lake-view/4.webp" alt="Unfinished interior overlooking the lake at Lake View">
+          <figcaption>Lake View · Construction photo</figcaption>
         </figure>
       </div>
     </section>
@@ -243,7 +244,7 @@
           <h3>Jolshiri office</h3>
           <address>Plot 13, Road 403, Sector 12<br>Jolshiri Abashon, Rupgonj<br>Narayangonj, Bangladesh</address>
           <p>Saturday – Thursday, 9 am – 5 pm</p>
-          <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Plot+13+Road+403+Sector+12+Jolshiri+Abashon+Rupgonj+Narayangonj+Bangladesh" target="_blank" rel="noopener">Open in Google Maps <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+          <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=23.811647,90.497381" target="_blank" rel="noopener">Open in Google Maps <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
         </div>
       </div>
     </section>
@@ -267,24 +268,24 @@
     </div>
   </footer>
 
-  <dialog id="gallery" aria-label="Architectural concepts">
+  <dialog id="gallery" aria-label="Project gallery">
     <div class="viewer">
       <div class="viewer-bar">
-        <span>Concept Gallery</span>
+        <span>Project Gallery</span>
         <button class="circle dismiss" aria-label="Close gallery" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
       </div>
       <div class="gallery-stage">
         <img id="large-image" alt="">
-        <div class="thumbnails" role="group" aria-label="Choose a concept"></div>
+        <div class="thumbnails" role="group" aria-label="Choose an image"></div>
       </div>
       <div class="viewer-bar">
         <div aria-live="polite">
           <span id="image-name"></span>
-          <p>Illustrative concepts only. Actual designs and finishes vary by project.</p>
+          <p>Architectural renders show the proposed design.</p>
         </div>
         <div class="controls">
-          <button class="circle prev" aria-label="Previous concept"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-          <button class="circle next" aria-label="Next concept"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button class="circle prev" aria-label="Previous image"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button class="circle next" aria-label="Next image"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
         </div>
       </div>
     </div>

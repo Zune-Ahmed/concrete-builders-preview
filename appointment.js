@@ -22,17 +22,22 @@ const suffix = p => p ? '?mode=buy&project=' + encodeURIComponent(p.id) : '';
 select.replaceChildren(new Option('No preference', ''));
 [...portfolio].sort((a, b) => projectName(a).localeCompare(projectName(b)))
   .forEach(p => {
-    const label = projectName(p) + ' · ' + projectArea(p.layouts[0].area);
-    const option = new Option(label, label, false, p === selectedProject);
-    option.dataset.id = p.id;
-    select.add(option);
+    const wantedArea = Number(projectQuery.get('area') || estimateData.get('area'));
+    const preferred = p.layouts.find(layout => layout.area === wantedArea) || p.layouts[0];
+    for (const layout of p.layouts) {
+      const label = projectName(p) + ' · ' + projectArea(layout.area);
+      const option = new Option(label, label, false, p === selectedProject && preferred === layout);
+      option.dataset.id = p.id;
+      option.dataset.area = layout.area;
+      select.add(option);
+    }
   });
 
 function describeProject() {
   const item = chosen();
   const summary = get('project-summary');
   summary.hidden = !item;
-  summary.textContent = item ? item.name + ' · ' + item.location + ' · ' + projectArea(item.layouts[0].area) : '';
+  summary.textContent = item ? item.name + ' · ' + item.location + ' · ' + projectArea(Number(select.selectedOptions[0].dataset.area)) : '';
 }
 describeProject();
 
@@ -41,7 +46,8 @@ function syncProject() {
   const url = new URL(location.href);
   if (select.value) url.searchParams.set('project', chosen().id);
   else url.searchParams.delete('project');
-  url.searchParams.delete('area');
+  if (select.value) url.searchParams.set('area', select.selectedOptions[0].dataset.area);
+  else url.searchParams.delete('area');
   if (location.protocol !== 'file:') history.replaceState(null, '', url);
 }
 function detachEstimate() {

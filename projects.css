@@ -64,7 +64,7 @@ dd{margin:5px 0 0;font-size:clamp(17px,1.4vw,24px)}
 #next-project svg{height:28px;width:28px}
 dialog{background:none;color:white}
 dialog img{max-width:94vw;max-height:89dvh;object-fit:contain}
-dialog button{position:absolute;right:14px;top:14px;background:var(--ink)}
+
 @media(max-width:1050px){
   .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .overview{gap:5%}
@@ -135,7 +135,7 @@ dialog button{position:absolute;right:14px;top:14px;background:var(--ink)}
 /* Concept label */
 .concept-label{position:absolute;left:0;bottom:0;z-index:2;background:#162623d9;color:#fff;font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:600;padding:8px 14px;max-width:calc(100% - 28px)}
 .card-image .concept-label{left:0;bottom:0}
-dialog .concept-label{left:3vw;bottom:5vh}
+
 /* Facts: six entries, two columns */
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 6%;justify-content:start;align-items:start}
 .facts>div{min-width:0}
@@ -170,3 +170,91 @@ dialog .concept-label{left:3vw;bottom:5vh}
 .project-tools{padding-block:10px}
 .project-detail:has(#next-project[hidden]){padding-bottom:60px}
 @media(min-width:851px){.cover{aspect-ratio:auto}}
+
+/* Project photography and floor plans */
+
+.portfolio .overview .media{min-width:0;display:flex;flex-direction:column;gap:10px;}
+.portfolio .overview .media .cover{aspect-ratio:1;min-height:0;height:auto;width:100%;max-width:100%;background:#eae7df;cursor:zoom-in;position:relative;overflow:hidden;}
+.portfolio .overview .media .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+.portfolio .overview .media .cover .concept-label{position:absolute;left:0;bottom:0;z-index:2;}
+.portfolio .overview .thumbnails{display:grid;grid-template-columns:repeat(6, 1fr);gap:8px;}
+.portfolio .overview .thumbnails button{aspect-ratio:1;overflow:hidden;background:#eae7df;border:2px solid transparent;padding:0;cursor:pointer;position:relative;transition:border-color 0.2s;}
+.portfolio .overview .thumbnails button img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.3s;}
+.portfolio .overview .thumbnails button:hover img{transform:scale(1.06);}
+.portfolio .overview .thumbnails button[aria-pressed="true"]{border-color:#b08d57;}
+.portfolio #layouts .plan-grid{grid-column:1 / -1;display:grid;grid-template-columns:repeat(auto-fill, minmax(265px, 1fr));gap:24px;width:100%;}
+.portfolio #layouts .plan-view{display:flex;flex-direction:column;background:none;border:none;padding:0;cursor:zoom-in;text-align:left;color:inherit;}
+.portfolio #layouts .plan-view img{width:100%;height:265px;object-fit:contain;background:#fff;display:block;}
+.portfolio #layouts .plan-view span{display:block;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;font-weight:600;padding:10px 0 0;color:var(--paper);}
+dialog.gallery-dialog{position:fixed;inset:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:0;border:none;background:#0a0a0a;color:#fff;overflow:hidden;}
+dialog.gallery-dialog::backdrop{background:#0a0a0a;}
+dialog.gallery-dialog .viewport{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+dialog.gallery-dialog .viewport img{max-width:94vw;max-height:89dvh;object-fit:contain;display:block;}
+dialog.gallery-dialog .circle{position:absolute;z-index:10;width:48px;height:48px;border-radius:50%;background:rgba(22, 38, 35, 0.72);border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:background 0.2s;}
+dialog.gallery-dialog .circle:hover{background:rgba(22, 38, 35, 0.92);}
+dialog.gallery-dialog .circle.close{right:18px;top:18px;}
+dialog.gallery-dialog .circle.prev{left:18px;top:50%;translate:0 -50%;right:auto;}
+dialog.gallery-dialog .circle.next{right:18px;top:50%;translate:0 -50%;}
+dialog.gallery-dialog .concept-label{position:absolute;bottom:24px;left:50%;translate:-50% 0;z-index:10;background:rgba(22, 38, 35, 0.85);color:#fff;font-size:12px;letter-spacing:0.13em;text-transform:uppercase;font-weight:600;padding:10px 18px;white-space:nowrap;max-width:calc(100% - 48px);overflow:hidden;text-overflow:ellipsis;}
+dialog.gallery-dialog.zoomed{overflow:auto;}
+dialog.gallery-dialog.zoomed .viewport{position:relative;inset:auto;display:block;overflow:auto;width:100%;height:100dvh;}
+dialog.gallery-dialog.zoomed .viewport img{width:1300px;max-width:none;max-height:none;object-fit:initial;}
+@media (max-width: 1050px) {
+  .portfolio #layouts .plan-grid{grid-template-columns:repeat(auto-fill, minmax(220px, 1fr));}
+}
+@media (max-width: 850px) {
+  .portfolio .overview .media .cover{aspect-ratio:1.4;}
+  .portfolio .overview .thumbnails{gap:6px;}
+  .portfolio #layouts .plan-grid{grid-template-columns:1fr 1fr;gap:16px;}
+  .portfolio #layouts .plan-view img{height:200px;}
+}
+@media (max-width: 660px) {
+  .portfolio .overview .media .cover{aspect-ratio:1.08;}
+  .portfolio .overview .thumbnails{grid-template-columns:repeat(6, 1fr);gap:4px;}
+  .portfolio #layouts .plan-grid{grid-template-columns:1fr;gap:14px;}
+  .portfolio #layouts .plan-view img{height:180px;}
+  dialog.gallery-dialog .circle{width:40px;height:40px;}
+  dialog.gallery-dialog .circle.close{right:10px;top:10px;}
+  dialog.gallery-dialog .circle.prev{left:10px;}
+  dialog.gallery-dialog .circle.next{right:10px;}
+  dialog.gallery-dialog .concept-label{font-size:11px;padding:8px 14px;bottom:16px;}
+}
+@media (min-width: 851px) {
+  .portfolio .overview .media .cover{aspect-ratio:1;}
+}
+
+.map-link{display:inline-flex;gap:7px;align-items:center;font-size:14px;margin-top:8px;border-bottom:1px solid #b6976c}
+.map-link svg{width:15px;height:15px}
+.map-link:hover{color:var(--bronze)}
+.card-image{aspect-ratio:1/1.09;background:#edeae2}
+.card-image img{object-position:center}
+.plan-only .card-image img{object-fit:contain;background:white;padding:18px}
+.portfolio .overview .thumbnails{width:100%}
+.portfolio .overview .thumbnails button{width:100%;min-width:0;height:auto;opacity:.75}
+.portfolio .overview .thumbnails button[aria-pressed=true]{opacity:1;outline:0}
+.portfolio .overview .thumbnails button:focus-visible{outline:2px solid var(--bronze)}
+.portfolio .overview .media .cover img{object-fit:cover}
+.portfolio .overview .media .cover.plan-only img{object-fit:contain;background:white}
+.portfolio .overview .media .cover.plan-only{aspect-ratio:0.8}
+#layouts{row-gap:32px}
+.layout-note{grid-column:1 / -1;color:#eee7d9;font-size:14px}
+.portfolio #layouts .plan-view:only-child{grid-column:1 / -1}
+.portfolio .overview .media .cover:has(img[src*="plan-"]){background:white}
+
+.portfolio #layouts .plan-grid{grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr))}
+.portfolio #layouts .plan-view{align-items:center}
+.portfolio #layouts .plan-view img{height:clamp(260px,34vw,400px);padding:12px}
+.plan-view:hover span{color:var(--gold)}
+.sizes button{font-size:15px;border:1px solid var(--glass);padding:10px 16px;color:white}
+.sizes button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+.gallery-dialog .zoom-plan{position:absolute;left:16px;top:16px;background:var(--ink);color:white;padding:9px 16px;border-radius:24px}
+.gallery-dialog.plan-mode .viewport img{cursor:zoom-in}
+.gallery-dialog.zoomed .viewport img{cursor:zoom-out;margin:auto}
+.gallery-dialog.zoomed .concept-label{display:none}
+dialog.gallery-dialog .concept-label{bottom:6px}
+@media(max-width:660px){
+  .project-copy h1{font-size:clamp(44px,12vw,64px)}
+  .project-copy .eyebrow{font-size:10px;letter-spacing:.12em}
+  .project-features li{overflow-wrap:anywhere}
+  .facts dd{font-size:16px}
+}
